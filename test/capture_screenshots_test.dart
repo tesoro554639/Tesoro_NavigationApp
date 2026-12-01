@@ -1,12 +1,29 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:tesoro_navigation_app/demo_auth.dart';
 import 'package:tesoro_navigation_app/login_screen.dart';
 import 'package:tesoro_navigation_app/register_screen.dart';
 import 'package:tesoro_navigation_app/main_screen.dart';
+
+class FakeUser extends Fake implements User {
+  @override
+  final String uid;
+
+  @override
+  final String? email;
+
+  @override
+  final bool isAnonymous;
+
+  FakeUser({
+    this.uid = 'uid_account_a_12345',
+    this.email = 'student.a@umindanao.edu.ph',
+    this.isAnonymous = false,
+  });
+}
 
 final Uint8List kTransparentImage = Uint8List.fromList(<int>[
   0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0x00, 0x00, 0x0D,
@@ -69,7 +86,7 @@ class TestHttpOverrides extends HttpOverrides {
 
 Future<void> loadFonts() async {
   final fontDir = r'C:\Users\Luis James - 554-639\Downloads\flutter\flutter\bin\cache\artifacts\material_fonts';
-  
+
   final robotoFile = File('$fontDir\\roboto-regular.ttf');
   if (await robotoFile.exists()) {
     final robotoData = await robotoFile.readAsBytes();
@@ -138,10 +155,8 @@ void main() {
       matchesGoldenFile('screenshots/00_register_screen.png'),
     );
 
-    // Login as admin for main screen
-    DemoAuth.login('admin', 'admin123');
-
-    // Main App with Navigation Bar
+    // Main App with Navigation Bar using FakeUser
+    final fakeUser = FakeUser();
     await tester.pumpWidget(
       MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -150,7 +165,7 @@ void main() {
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
           useMaterial3: true,
         ),
-        home: const MainScreen(),
+        home: MainScreen(user: fakeUser),
       ),
     );
     await tester.pumpAndSettle();
@@ -162,7 +177,7 @@ void main() {
     );
 
     // 4. Calculator Page (Index 1) - calculate 10 + 5 = 15.0
-    await tester.tap(find.byIcon(Icons.calculate_outlined));
+    await tester.tap(find.byType(NavigationDestination).at(1));
     await tester.pumpAndSettle();
 
     final textFields = find.byType(TextField);
@@ -177,7 +192,7 @@ void main() {
     );
 
     // 5. Social Media Page (Index 2)
-    await tester.tap(find.byIcon(Icons.people_outlined));
+    await tester.tap(find.byType(NavigationDestination).at(2));
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(MainScreen),
@@ -226,7 +241,7 @@ void main() {
     );
 
     // 8. Profile Page (Index 3)
-    await tester.tap(find.byIcon(Icons.person_outline));
+    await tester.tap(find.byType(NavigationDestination).at(3));
     await tester.pumpAndSettle();
     await expectLater(
       find.byType(MainScreen),
