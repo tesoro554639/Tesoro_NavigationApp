@@ -244,4 +244,31 @@ void main() {
     expect(find.text('Post by Maria!'), findsOneWidget);
     expect(find.text('maria_santos'), findsOneWidget);
   });
+
+  testWidgets('Cloudinary Image Upload page opens from Dashboard and disables Upload when no image is selected', (tester) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() {
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    });
+
+    DemoAuth.login('admin', 'admin123');
+    await tester.pumpWidget(const MaterialApp(home: MainScreen()));
+    await tester.pumpAndSettle();
+
+    // Tap Upload Image on Dashboard
+    await tester.tap(find.widgetWithText(ElevatedButton, 'Upload Image'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cloudinary Image Upload'), findsOneWidget);
+    expect(find.text('Select Image'), findsOneWidget);
+    expect(find.text('No image selected'), findsOneWidget);
+
+    // Upload Image button should be disabled when no image is selected
+    final uploadButton = tester.widget<ElevatedButton>(
+      find.widgetWithText(ElevatedButton, 'Upload Image'),
+    );
+    expect(uploadButton.onPressed, isNull);
+  });
 }
