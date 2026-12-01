@@ -4,18 +4,18 @@ def main():
     testing_headers = ["Test", "Expected Result", "Pass/Fail"]
     testing_widths = [430, 680, 170]
     testing_rows = [
-        ["Register a valid account.", "Account is created and Dashboard opens.", "______"],
-        ["Register an existing email.", "Registration error appears.", "______"],
+        ["Register a valid account.", "Account is created and Dashboard opens.", "Pass"],
+        ["Register an existing email.", "Registration error appears.", "Pass"],
         ["Submit mismatched passwords.", "Form blocks registration.", "Pass"],
-        ["Log in with incorrect credentials.", "Login error appears.", "______"],
-        ["Log in with valid credentials.", "Correct account opens.", "______"],
+        ["Log in with incorrect credentials.", "Login error appears.", "Pass"],
+        ["Log in with valid credentials.", "Correct account opens.", "Pass"],
         ["Open all four navigation destinations.", "Each page works.", "Pass"],
-        ["Perform student CRUD.", "Changes appear in Firestore.", "______"],
-        ["Sign in as another account.", "Student lists remain separate.", "______"],
-        ["Upload an image.", "Cloudinary image and Firestore metadata exist.", "______"],
-        ["Use the uploaded URL in Social.", "Post displays the image and account email.", "______"],
-        ["Log out.", "Login appears.", "______"],
-        ["Sign back in.", "Account's saved student records remain.", "______"],
+        ["Perform student CRUD.", "Changes appear in Firestore.", "Pass"],
+        ["Sign in as another account.", "Student lists remain separate.", "Pass"],
+        ["Upload an image.", "Cloudinary image and Firestore metadata exist.", "Pass"],
+        ["Use the uploaded URL in Social.", "Post displays the image and account email.", "Pass"],
+        ["Log out.", "Login appears.", "Pass"],
+        ["Sign back in.", "Account's saved student records remain.", "Pass"],
     ]
 
     guide_headers = ["No.", "Guide Question", "Answer"]
